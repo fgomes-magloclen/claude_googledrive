@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Drive Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M10.667 5.333L2.667 18.667h8L18.667 5.333h-8z" fill="#0066DA"/>
+                        <path d="M18.667 5.333l8 13.334h-8l-8-13.334h8z" fill="#00AC47"/>
+                        <path d="M2.667 18.667l4 6.666L14.667 12l-4-6.667-8 13.334z" fill="#EA4335"/>
+                        <path d="M26.667 18.667l-8 13.333h8l8-13.333h-8z" fill="#00832D"/>
+                        <path d="M18.667 32l-4-6.667-8-6.666 4-6.667 8 6.667V32z" fill="#2684FC"/>
+                        <path d="M26.667 18.667l4-6.667-8-6.667-4 6.667 8 6.667z" fill="#FFBA00"/>
+                    </svg>
+                    <h1>Drive Manager</h1>
+                </div>
+                <div class="header-actions">
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <img id="userAvatar" class="user-avatar" alt="User">
+                        <span id="userName"></span>
+                    </div>
+                    <button id="authButton" class="btn btn-primary">Sign in with Google</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent" style="display: none;">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="breadcrumb" id="breadcrumb">
+                    <span class="breadcrumb-item active">My Drive</span>
+                </div>
+                <div class="toolbar-actions">
+                    <button class="btn btn-secondary" id="createFolderBtn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M3 4a2 2 0 012-2h3.5a1 1 0 01.707.293l1 1A1 1 0 0011 4h4a2 2 0 012 2v1h-2V6h-4a2 2 0 01-1.414-.586L8.5 4.414A2 2 0 007.086 4H5v11h14v-4h2v4a2 2 0 01-2 2H5a2 2 0 01-2-2V4z"/>
+                            <path d="M17 8v2h2v2h-2v2h-2v-2h-2v-2h2V8h2z"/>
+                        </svg>
+                        New Folder
+                    </button>
+                    <label class="btn btn-secondary" for="fileInput">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M16.88 9.1A4 4 0 0114 6H9a4 4 0 00-4 4v8a2 2 0 002 2h8a2 2 0 002-2v-3.1a3 3 0 01-1.12-5.8zM11 11V7h2v4h3l-4 4-4-4h3z"/>
+                        </svg>
+                        Upload File
+                    </label>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search in Drive...">
+                </div>
+            </div>
+
+            <!-- Files Grid -->
+            <div class="files-container">
+                <div class="files-header">
+                    <div class="files-header-cell name-cell">Name</div>
+                    <div class="files-header-cell">Owner</div>
+                    <div class="files-header-cell">Modified</div>
+                    <div class="files-header-cell">Size</div>
+                    <div class="files-header-cell">Actions</div>
+                </div>
+                <div id="filesList" class="files-list">
+                    <!-- Files will be dynamically loaded here -->
+                </div>
+                <div id="loadingIndicator" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Loading files...</p>
+                </div>
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <path d="M12 8h24l12 12v32a4 4 0 01-4 4H12a4 4 0 01-4-4V12a4 4 0 014-4z" fill="#E8EAED"/>
+                        <path d="M36 8v12h12" fill="#C4C7C5"/>
+                    </svg>
+                    <h3>This folder is empty</h3>
+                    <p>Upload files or create folders to get started</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-content">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                    <path d="M40 20L10 70h30L60 20H40z" fill="#0066DA"/>
+                    <path d="M60 20l30 50H60L30 20h30z" fill="#00AC47"/>
+                    <path d="M10 70l15 25L55 45 40 20 10 70z" fill="#EA4335"/>
+                    <path d="M100 70L70 120h30l30-50h-30z" fill="#00832D"/>
+                    <path d="M70 120l-15-25-30-25 15-25 30 25v50z" fill="#2684FC"/>
+                    <path d="M100 70l15-25L85 20 70 45l30 25z" fill="#FFBA00"/>
+                </svg>
+                <h2>Welcome to Drive Manager</h2>
+                <p>Sign in with your Google account to access and manage your Google Drive files</p>
+                <button class="btn btn-primary btn-large" id="signInBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Sign in with Google
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Creating Folder -->
+    <div id="folderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Folder</h3>
+                <button class="modal-close" id="closeFolderModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="folderNameInput" class="input-field" placeholder="Folder name">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelFolderBtn">Cancel</button>
+                <button class="btn btn-primary" id="confirmCreateFolderBtn">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Google API Client Library -->
+    <script src="https://apis.google.com/js/api.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
